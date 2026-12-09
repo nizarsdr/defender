@@ -1,6 +1,7 @@
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
-import { prune, dedup, reorder, quantize, weld, simplifyPrimitive } from '@gltf-transform/functions';
+import { prune, dedup, reorder, quantize, weld, simplifyPrimitive, textureCompress } from '@gltf-transform/functions';
+import sharp from 'sharp';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 const [,, inp, out, ratio='0.5'] = process.argv;
 await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
@@ -14,6 +15,8 @@ for (const mesh of root.listMeshes()){
 }
 let after=0; for (const mesh of root.listMeshes()) after+=mesh.listPrimitives().reduce((a,p)=>a+p.getIndices().getCount()/3,0);
 console.log('tris', Math.round(total), '->', Math.round(after));
-await doc.transform(prune(), dedup(), reorder({ encoder: MeshoptEncoder }), quantize());
+await doc.transform(prune(), dedup(),
+  textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [512, 512], quality: 85 }),
+  reorder({ encoder: MeshoptEncoder }), quantize());
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
 await io.write(out, doc);

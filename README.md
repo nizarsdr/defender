@@ -19,19 +19,20 @@ except the Google font.
 
 ### The 3D model
 
-`media/defender.glb` (4.4 MB) was made from the purchased FBX file in two steps:
+`media/defender.glb` (4.6 MB) was made from the purchased FBX file in two steps:
 
 1. In a browser page with three.js 0.147 (`three.min.js`, `fflate`, `FBXLoader`, `GLTFExporter`
    from `three@0.147.0/examples/js`), the FBX is loaded and `tools/fbx-materials.js` runs on it.
    The file has no usable colours, so the script gives every part a clean material (the ones the
-   site changes are named `paint`, `roof`, `wheel` and `glass`). It also removes the badges and
-   lettering, swaps the mud flaps (logo moulded in) for plain ones, splits the roof from the black
-   trim, scales the truck to real size and turns it so the front faces +x. `tools/export-glb.js`
+   site changes are named `paint`, `roof`, `wheel` and `glass`) and puts the badge pictures from
+   the release (`Land.Rover.Logo.png` on the grille and wheel centres, `defender.png` on the wing
+   badge) on the badges. It also splits the roof from the black trim, scales the truck to real
+   size and turns it so the front faces +x. Keep the two PNGs next to the page. `tools/export-glb.js`
    (Playwright) drives that page and saves the GLB.
 2. `tools/prepare-model.mjs` thins out the densest meshes and compresses the geometry:
 
 ```
-npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-transform/functions@3.10.1 meshoptimizer@0.20.0
+npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-transform/functions@3.10.1 meshoptimizer@0.20.0 sharp@0.33.5
 node tools/prepare-model.mjs raw.glb media/defender.glb 0.5
 ```
 

@@ -1,7 +1,7 @@
 /*
   3D viewer for the Defender model (media/defender.glb), using three.js 0.147 from vendor/.
-  The model is a licensed purchase (a Defender 90). Badges and lettering were removed, it was given
-  clean materials named paint, roof, wheel and glass, and it was compressed: see tools/.
+  The model is a licensed purchase (a Defender 90). It was given clean materials (the ones the site
+  changes are named paint, roof, wheel and glass) and its badge textures, then compressed: see tools/.
 
   window.Car3D.create(container, { url, onProgress(fraction), onReady(), onError(err) })
   returns { update(spec), view(name), setGround(cssColor), thumbs(specs) -> Promise<dataURL[]>, ready }
