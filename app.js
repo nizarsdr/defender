@@ -236,7 +236,7 @@ function galleryPics(){
     });
   } catch(e){}
 }
-const STEPVIEW = { model: 'front34', engine: 'front', paint: 'front34', wheels: 'wheels', equipment: 'rear34', interior: 'interior', summary: 'front34' };
+const STEPVIEW = { model: 'front34', engine: 'front', paint: 'front34', wheels: 'wheels', equipment: 'rear34', interior: 'side', summary: 'front34' };
 function spec(c){
   const paint = O('paint', c.paint).hex;
   return { model: c.model, tyres: c.tyres, finish: c.finish, paint,
@@ -328,7 +328,7 @@ function render(){
   if (C3?.ready){ const k = JSON.stringify(st); if (k !== lastKey){ lastKey = k; C3.update(spec(st)); } }
   else { $('#stage-svg').hidden = false; showDrawing(); }
   $('#cap-name').textContent = O('model', st.model).name;
-  $('#cap-note').textContent = C3?.ready && st.model !== '110' ? 'The 3D view shows the 110. Yours is built on the ' + st.model + '.' : '';
+  $('#cap-note').textContent = C3?.ready && st.model !== '90' ? 'The 3D view shows the 90. Yours is built on the ' + st.model + '.' : '';
   $('#cap-spec').textContent = specLine(st);
   document.querySelectorAll('.scene button').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === scene));
   $('#tabs').innerHTML = S.steps.map((s, i) => `<button type="button" class="tab" role="tab" aria-selected="${i===step}" data-step="${i}">${esc(s.name)}</button>`).join('');

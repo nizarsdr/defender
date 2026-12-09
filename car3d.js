@@ -1,32 +1,17 @@
 /*
   3D viewer for the Defender model (media/defender.glb), using three.js 0.147 from vendor/.
-  The model is a licensed purchase; stickers, logos and tyre branding were removed and it was
-  compressed with tools/prepare-model.mjs.
+  The model is a licensed purchase (a Defender 90). Badges and lettering were removed, it was given
+  clean materials named paint, roof, wheel and glass, and it was compressed: see tools/.
 
   window.Car3D.create(container, { url, onProgress(fraction), onReady(), onError(err) })
   returns { update(spec), view(name), setGround(cssColor), thumbs(specs) -> Promise<dataURL[]>, ready }
-  spec = { paint, roof, roofKind, finish, wheel, seats:[a,b], equip:[ids] }
+  spec = { paint, roof, roofKind, finish, wheel, equip:[ids] }
 */
 window.Car3D = (() => {
   const T = window.THREE;
   if (!T || !T.GLTFLoader) return null;
   try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return null; } catch (e) { return null; }
   T.ColorManagement.legacyMode = false;
-
-  /* which parts of the model belong to which option */
-  const PARTS = {
-    rack: ['roofbar'],
-    cans: ['Can', 'Can.001', 'Tool Box'],
-    lightbar: ['Cone', 'Cone.001', 'Cone.002', 'Cone.003', 'Cone.004', 'LIght Holder.001', 'LIght Holder.002', 'LIght Holder.003', 'Light Holder.004', 'LIght Holder.005', 'Cube'],
-    winch: ['frontbar'],
-    ladder: ['Ladder'],
-    risers: ['Cable', 'Cable.001']          /* wires from bull bar to cage: need both */
-  };
-  const PAINTED = ['1', '6', '7', '8', 'Material.002', 'Window'];
-  const ROOF = ['2'];
-  const SEATS = ['5'];
-  const GLASS = ['Glass', 'Mirror'];   /* 'Mirror' is also used for the window panes */
-  const WHEEL = ['metal_rough_plus.002'];
 
   /* ---------- small textures for the ground ---------- */
   function canvasTex(w, h, paint, srgb){
@@ -50,38 +35,6 @@ window.Car3D = (() => {
     for (let i = 0; i < 2600; i++){ x.fillStyle = `rgba(0,0,0,${rnd()*.07})`; x.fillRect(rnd()*w, rnd()*h, 2, 2); }
   }, true);
   sandTex.wrapS = sandTex.wrapT = T.RepeatWrapping; sandTex.repeat.set(10, 10);
-
-  /* ---------- recolouring ---------- */
-  /* The body paint is part of the model's photo textures (white paint, trim, rust and dirt
-     in one image). This shader swaps only the pale, unsaturated pixels (the paint) for the
-     chosen colour and keeps their light and shade; above roofY it can use the roof colour. */
-  const U = { uPaint: { value: new T.Color('#ffffff') }, uRoof: { value: new T.Color('#ffffff') }, uSeat: { value: new T.Color('#2b2c2e') } };
-  function paintable(m, roof){
-    m.onBeforeCompile = sh => {
-      sh.uniforms.uPaint = roof ? U.uRoof : U.uPaint;
-      sh.fragmentShader = 'uniform vec3 uPaint;\n' +
-        sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-  {
-    vec3 c = diffuseColor.rgb;
-    float l = dot(c, vec3(.2126, .7152, .0722));
-    float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
-    float sat = (mx - mn) / max(mx, 1e-3);
-    float m = smoothstep(.22, .45, l) * (1. - smoothstep(.12, .26, sat));
-    diffuseColor.rgb = mix(c, uPaint * clamp(l / .78, .0, 1.12), m);
-  }`);
-    };
-    m.customProgramCacheKey = () => roof ? 'roof-v2' : 'paint-v2';
-    m.needsUpdate = true;
-  }
-  function seatable(m){
-    m.onBeforeCompile = sh => {
-      sh.uniforms.uSeat = U.uSeat;
-      sh.fragmentShader = 'uniform vec3 uSeat;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-  { float l = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)); diffuseColor.rgb = uSeat * clamp(l / .085, .55, 1.6); }`);
-    };
-    m.customProgramCacheKey = () => 'seat-v1';
-    m.needsUpdate = true;
-  }
 
   /* ---------- stage ---------- */
   function envMap(renderer){
@@ -131,7 +84,6 @@ window.Car3D = (() => {
     wheels:  { az: 1.1, el: .05, zoom: .9 },
     rear34:  { az: 2.45, el: .24, zoom: 1 },
     top:     { az: .9, el: .95, zoom: 1.05 },
-    interior:{ az: 1.4, el: .14, zoom: .8, cabin: true }
   };
   function fitDist(cam, len, h, zoom){
     const v = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(v/2) * cam.aspect);
@@ -146,10 +98,10 @@ window.Car3D = (() => {
     const r = setup(new T.WebGLRenderer({ canvas, antialias: true, alpha: true }));
     const { scene, groundMat, contact } = makeScene(r);
     const cam = new T.PerspectiveCamera(30, 1.6, .1, 100);
-    let car = null, len = 4.4, height = 2, mid = 0, cabin = new T.Vector3(0, 1.3, 0);
+    let car = null, len = 4, height = 2, mid = 0;
     const cur = { az: .62, el: .16, zoom: 1, tx: 0, ty: .9, tz: 0 };
     let goal = null, user = 1, dirty = true, curView = 'front34';
-    const parts = {}, mats = { paint: [], seats: [], glass: [], wheel: [] };
+    const mats = { paint: [], roof: [], glass: [], wheel: [] };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pending = null;
     const api = { ready: false };
@@ -184,35 +136,32 @@ window.Car3D = (() => {
     if (window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
     loader.load(opts.url, gltf => {
       const m = gltf.scene;
-      m.rotation.y = Math.PI;           /* the model's front points to -x; turn it to +x */
-      for (const [k, names] of Object.entries(PARTS)) parts[k] = names.map(n => m.getObjectByName(T.PropertyBinding.sanitizeNodeName(n))).filter(Boolean);
-      const extra = new Set(); for (const list of Object.values(parts)) for (const p of list) p.traverse(o => extra.add(o));
-      const glass = new T.MeshPhysicalMaterial({ color: 0x1c262d, roughness: .04, metalness: 0, transparent: true, opacity: .5, envMapIntensity: .9, depthWrite: false, side: T.DoubleSide });
-      mats.glass.push(glass);
-      const all = new Set();
+      const swap = new Map();
       m.traverse(o => {
         if (!o.isMesh) return;
         o.castShadow = true; o.receiveShadow = true;
-        if (!extra.has(o)){
-          if (Array.isArray(o.material)) o.material = o.material.map(mt => GLASS.includes(mt.name) ? glass : mt);
-          else if (GLASS.includes(o.material.name)) o.material = glass;
-        }
-        for (const mt of [].concat(o.material)){
-          if (all.has(mt) || mt === glass) continue; all.add(mt);
-          if (mt.name === 'Window'){ mt.transparent = true; mt.alphaTest = .02; }
-          else { mt.transparent = false; mt.depthWrite = true; }
-          mt.envMapIntensity = .8;
-          if (PAINTED.includes(mt.name)){ paintable(mt, false); mats.paint.push(mt); }
-          if (ROOF.includes(mt.name)){ paintable(mt, true); mats.paint.push(mt); }
-          if (SEATS.includes(mt.name)){ seatable(mt); mats.seats.push(mt); }
-          if (WHEEL.includes(mt.name)) mats.wheel.push(mt);
-        }
+        o.material = Array.isArray(o.material) ? o.material.map(mt => prep(mt)) : prep(o.material);
       });
+      function prep(mt){
+        if (swap.has(mt)) return swap.get(mt);
+        let out = mt;
+        if (mt.name === 'paint'){        /* body paint gets a clear coat */
+          out = new T.MeshPhysicalMaterial({ name: 'paint', color: mt.color, roughness: .45, clearcoat: .8, clearcoatRoughness: .15 });
+          mats.paint.push(out);
+        } else if (mt.name === 'roof') mats.roof.push(mt);
+        else if (mt.name === 'wheel') mats.wheel.push(mt);
+        else if (mt.name === 'glass'){
+          out = new T.MeshPhysicalMaterial({ name: 'glass', color: 0x1c262d, roughness: .04, metalness: 0, transparent: true, opacity: .72, envMapIntensity: .9, depthWrite: false, side: T.DoubleSide });
+          mats.glass.push(out);
+        }
+        if (!out.transparent) out.depthWrite = true;
+        out.envMapIntensity = out.envMapIntensity ?? .8;
+        swap.set(mt, out); return out;
+      }
       scene.add(m); car = m;
       m.updateMatrixWorld(true);
       const box = new T.Box3().setFromObject(m), sz = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3());
       len = sz.x; height = sz.y; mid = c.x;
-      cabin.set(c.x + sz.x * .08, sz.y * .62, 0);
       cur.tx = mid; cur.ty = sz.y * .47;
       contact.scale.set(len + .5, sz.z + 1, 1); contact.position.x = mid;
       api.ready = true;
@@ -222,27 +171,19 @@ window.Car3D = (() => {
     }, e => { if (e.total) opts.onProgress && opts.onProgress(e.loaded / e.total); }, err => { opts.onError && opts.onError(err); });
 
     function apply(spec){
-      U.uPaint.value.set(spec.paint);
-      U.uRoof.value.set(spec.roofKind === 'body' ? spec.paint : spec.roof);
-      U.uSeat.value.set(spec.seats[0]);
-      const rough = { gloss: .55, satin: .8, matte: 1 }[spec.finish] ?? .7;
-      for (const mt of mats.paint) mt.roughness = rough;
+      const fin = { gloss: [.4, .8], satin: [.62, .2], matte: [.9, 0] }[spec.finish] || [.5, .5];
+      for (const mt of mats.paint){ mt.color.set(spec.paint); mt.roughness = fin[0]; mt.clearcoat = fin[1]; }
+      for (const mt of mats.roof){ mt.color.set(spec.roofKind === 'body' ? spec.paint : spec.roof); mt.roughness = spec.roofKind === 'body' ? fin[0] : .55; }
       for (const mt of mats.wheel){ mt.color.set(spec.wheel); }
       const tint = spec.equip.includes('tint');
-      for (const mt of mats.glass){ mt.opacity = tint ? .85 : .5; mt.color.set(tint ? '#07090b' : '#1c262d'); }
-      const on = k => spec.equip.includes(k);
-      for (const [k, list] of Object.entries(parts)){
-        const vis = k === 'risers' ? on('winch') && on('rack') : on(k);
-        for (const o of list) o.visible = vis;
-      }
+      for (const mt of mats.glass){ mt.opacity = tint ? .9 : .72; mt.color.set(tint ? '#050608' : '#1c262d'); }
       dirty = true;
     }
     function update(spec){ pending = spec; if (api.ready) apply(spec); }
     function view(name){
       curView = VIEWS[name] ? name : 'front34';
       const v = VIEWS[curView];
-      const to = { az: v.az, el: v.el, zoom: v.zoom, tx: v.cabin ? cabin.x : mid, ty: v.cabin ? cabin.y : height * .47, tz: 0 };
-      if (v.cabin) user = 1;
+      const to = { az: v.az, el: v.el, zoom: v.zoom, tx: mid, ty: height * .47, tz: 0 };
       const daz = ((to.az - cur.az) % (2*Math.PI) + 3*Math.PI) % (2*Math.PI) - Math.PI;
       if (reduce || !api.ready){ Object.assign(cur, to); dirty = true; return; }
       goal = { from: { ...cur }, to, daz, t0: performance.now() };
