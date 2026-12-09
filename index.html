@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build Your Defender</title>
-<meta name="claude:search" content="A configurator website for custom-built classic Defender 4x4s. Visitors pick a body style, engine, paint, roof, wheels, tyres, exterior equipment and interior, and watch an illustrated side view of the truck update with a running price, then send the build as an enquiry. It also shows a gallery of finished builds. Like a car maker's build-and-price tool, set in the desert.">
+<meta name="claude:search" content="A configurator website for custom-built classic Defender 4x4s. Visitors pick a body style, engine, paint, roof, wheels, tyres, exterior equipment and interior, and turn a 3D model of the truck that updates with a running price, then send the build as an enquiry. It also shows a gallery of finished builds. Like a car maker's build-and-price tool, set in the desert.">
 <meta name="description" content="Choose the body, engine, paint, wheels and equipment, see your Defender take shape and send the build for a quote.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +31,18 @@
 
   <section class="cfg" aria-label="Configurator">
     <div class="stagewrap">
-      <div class="stage fig" id="stage" role="img" aria-label="Drawing of your Defender"></div>
+      <div class="stage fig" id="stage" aria-label="Your Defender"></div>
       <div class="cap">
         <strong id="cap-name"></strong>
         <span id="cap-spec"></span>
       </div>
+      <div class="views" id="views" role="group" aria-label="Camera" hidden>
+        <button type="button" data-view="front34">Front</button>
+        <button type="button" data-view="side">Side</button>
+        <button type="button" data-view="rear34">Rear</button>
+        <button type="button" data-view="top">Top</button>
+      </div>
+      <p class="hint" id="hint" hidden>Drag to turn</p>
       <div class="scene" role="group" aria-label="Background">
         <button type="button" data-scene="desert">Desert</button>
         <button type="button" data-scene="studio">Studio</button>
@@ -98,6 +105,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/three.min.js"></script>
+<script src="car3d.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

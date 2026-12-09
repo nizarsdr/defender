@@ -6,13 +6,28 @@ the truck redraws with every choice and the price updates as they go. At the end
 build as an enquiry (WhatsApp, email or a copied summary). Below the configurator is a gallery
 of finished builds that visitors can open in the configurator and change.
 
-Plain static site: no build step, no cookies, no tracking.
+The truck is a 3D model built in code (`car3d.js`), so the site owns it outright. Visitors drag
+to turn it, pinch or ctrl+scroll to zoom, and the camera moves to the part each step is about
+(wheels, equipment from the rear, the cabin for seats). The gallery pictures are rendered from the
+same model. Browsers without WebGL get the flat side-view drawing instead.
+
+Plain static site: no build step, no cookies, no tracking, nothing loaded from other servers
+except the Google font.
+
+### Swapping in a bought 3D model later
+
+`car3d.js` takes a plain description of the build (colours, wheel style, list of equipment) and
+builds the truck from it. To use a purchased model instead, load it with three.js's GLTFLoader
+and map those same fields onto the model's parts: paint colour onto the body material, show or hide
+the snorkel, rack, tent and so on. The rest of the site doesn't change.
 
 ```
 index.html   page layout and texts
 styles.css   look (colours, fonts, layout)
 data.js      business name, contact details, options, prices, showcase builds  <- edit this
-app.js       configurator logic and the truck drawing
+app.js       configurator logic and the flat truck drawing (fallback)
+car3d.js     the 3D truck and its viewer
+vendor/      three.js 0.149 (MIT licence), the 3D library, served from this site
 favicon.svg
 ```
 

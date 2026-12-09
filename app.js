@@ -204,6 +204,21 @@ st = clean(fromHash || saved?.st || S.defaults);
 if (saved?.scene) scene = saved.scene;
 if (fromHash) step = S.steps.length - 1;
 
+let C3 = null;
+try { C3 = window.Car3D ? window.Car3D.create($('#stage')) : null; } catch(e){ C3 = null; }
+const STEPVIEW = { model: 'front34', engine: 'front', paint: 'front34', wheels: 'wheels', equipment: 'rear34', interior: 'interior', summary: 'front34' };
+function spec(c){
+  const paint = O('paint', c.paint).hex;
+  return { model: c.model, tyres: c.tyres, finish: c.finish, paint,
+    roofKind: c.roof, roof: { body: paint, white: '#ecebe4', black: '#1e1f21', safari: '#ecebe4' }[c.roof],
+    wheel: c.wheelFinish === 'body' ? paint : O('wheelFinish', c.wheelFinish).hex, wheelStyle: c.wheelStyle,
+    seats: O('seats', c.seats).colors, equip: c.equipment.slice() };
+}
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+function cssColor(v){ probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }
+function ground(){ if (C3) C3.setGround(cssColor(scene === 'desert' ? '--grd' : '--st2')); }
+let lastKey = '';
+
 function save(){ try { localStorage.setItem(KEY, JSON.stringify({ st, scene })); } catch(e){} }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); }
 
@@ -279,7 +294,9 @@ function updateLinks(){
 
 function render(){
   const cur = S.steps[step];
-  $('#stage').innerHTML = car(st, scene);
+  $('.stagewrap').dataset.scene = scene;
+  if (C3){ const k = JSON.stringify(st); if (k !== lastKey){ lastKey = k; C3.update(spec(st)); } }
+  else $('#stage').innerHTML = car(st, scene);
   $('#cap-name').textContent = O('model', st.model).name;
   $('#cap-spec').textContent = specLine(st);
   document.querySelectorAll('.scene button').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === scene));
@@ -302,6 +319,7 @@ function render(){
 }
 function go(i){
   step = Math.max(0, Math.min(S.steps.length - 1, i)); notes = [];
+  if (C3) C3.view(STEPVIEW[S.steps[step].id]);
   $('#panel').scrollTop = 0; render();
   if (innerWidth <= 860){
     const stick = $('.top').offsetHeight + $('.stagewrap').offsetHeight;
@@ -350,7 +368,14 @@ $('#tabs').addEventListener('keydown', e => {
 $('#back').addEventListener('click', () => go(step - 1));
 $('#next').addEventListener('click', next);
 $('#mnext').addEventListener('click', next);
-document.querySelector('.scene').addEventListener('click', e => { const b = e.target.closest('[data-scene]'); if (b){ scene = b.dataset.scene; save(); render(); } });
+document.querySelector('.scene').addEventListener('click', e => { const b = e.target.closest('[data-scene]'); if (b){ scene = b.dataset.scene; save(); render(); ground(); } });
+$('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b && C3) C3.view(b.dataset.view); });
+if (C3){
+  $('#views').hidden = false; $('#hint').hidden = false;
+  $('#stage').addEventListener('pointerdown', () => $('#hint').classList.add('gone'), { once: true });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ground);
+  const tmo = new MutationObserver(ground); tmo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
 $('#gallery').addEventListener('click', e => {
   const b = e.target.closest('[data-build]'); if (!b) return;
   st = clean(S.builds[+b.dataset.build].config); notes = []; save(); go(0);
@@ -367,5 +392,17 @@ const setS = () => document.documentElement.style.setProperty('--sh', sw.offsetH
 const hro = new ResizeObserver(() => { setH(); setS(); }); hro.observe(hdr); hro.observe(sw);
 
 $('#brand').textContent = S.brand; $('#foot-brand').textContent = S.brand;
-gallery(); contact(); render();
+gallery(); contact(); render(); ground();
+if (C3){
+  C3.view(STEPVIEW[S.steps[step].id]);
+  setTimeout(() => {
+    try {
+      const pics = C3.thumbs(S.builds.map(b => spec(clean(b.config))));
+      document.querySelectorAll('#gallery .pic').forEach((el, i) => {
+        if (S.builds[i].photo || !pics[i]) return;
+        el.innerHTML = `<img src="${pics[i]}" alt="${esc(S.builds[i].name)}, 3D view">`;
+      });
+    } catch(e){}
+  }, 400);
+}
 }
