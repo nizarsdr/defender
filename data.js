@@ -18,8 +18,8 @@ window.SITE = {
   defaults: {
     model: "110", engine: "300tdi", gearbox: "manual",
     paint: "sand", finish: "gloss", roof: "white",
-    wheelStyle: "steel", wheelFinish: "white", tyres: "at32",
-    equipment: ["chequer", "snorkel"], seats: "blackcloth", extras: ["ac"]
+    wheelFinish: "black", tyres: "at32",
+    equipment: ["winch", "rack"], seats: "blackcloth", extras: ["ac"]
   },
 
   groups: [
@@ -64,37 +64,31 @@ window.SITE = {
       { id: "safari", name: "Safari roof", note: "Raised second skin with vents that keeps the cabin cooler.", price: 5200 }
     ]},
 
-    { id: "wheelStyle", step: "wheels", title: "Wheels", type: "one", options: [
-      { id: "steel", name: "Heavy-duty steel", note: "Tough and repairable. The original look.", price: 0 },
-      { id: "fivespoke", name: "Five-spoke alloy", note: "Lighter, cleaner look on the road.", price: 6800 },
-      { id: "eight", name: "Eight-spoke modular", note: "Motorsport style, strong and light.", price: 7900 },
-      { id: "beadlock", name: "Beadlock-style", note: "Off-road look with an outer bolted ring.", price: 11500 }
-    ]},
-    { id: "wheelFinish", step: "wheels", title: "Wheel colour", type: "swatch", options: [
-      { id: "white", name: "White", hex: "#e9e6dc", price: 0 },
+    { id: "wheelFinish", step: "wheels", title: "Five-spoke alloy wheels", type: "swatch", options: [
+      { id: "black", name: "Black", hex: "#222326", price: 0 },
       { id: "silver", name: "Silver", hex: "#c5c8cb", price: 0 },
-      { id: "black", name: "Black", hex: "#222326", price: 1200 },
+      { id: "white", name: "White", hex: "#e9e6dc", price: 1200 },
+      { id: "red", name: "Deep red", hex: "#6e1a14", price: 1200 },
       { id: "bronze", name: "Bronze", hex: "#8a6a3d", price: 1800 },
       { id: "body", name: "Body colour", hex: "", price: 1500 }
     ]},
-    { id: "tyres", step: "wheels", title: "Tyres", type: "one", options: [
+    { id: "tyres", step: "wheels", title: "Tyres", help: "Tyre size is not shown in 3D.", type: "one", options: [
       { id: "at32", name: "32\" all-terrain", note: "Quiet on tarmac, good in sand at low pressure.", price: 0 },
       { id: "mt33", name: "33\" mud-terrain", note: "Chunkier tread and a bit more ground clearance.", price: 3800 },
       { id: "mt35", name: "35\" mud-terrain", note: "Maximum clearance. Needs the 2\" lift, which is added.", price: 7600 }
     ]},
 
-    { id: "equipment", step: "equipment", title: "Exterior equipment", type: "many", options: [
-      { id: "snorkel", name: "Raised air intake", note: "Cleaner air in dust and water crossings.", price: 2400 },
-      { id: "chequer", name: "Wing chequer plates", note: "Protects the wings and bonnet edges.", price: 1400 },
-      { id: "winch", name: "Winch bumper", note: "Steel bumper with a 12,000 lb winch.", price: 14500, weeks: 1 },
-      { id: "lift", name: "2\" suspension lift", note: "Uprated springs and shocks.", price: 9500, weeks: 1 },
-      { id: "sliders", name: "Rock sliders", note: "Steel tubes that protect the sills.", price: 4800 },
-      { id: "rack", name: "Full-length roof rack", note: "Low-profile platform rack.", price: 6800 },
-      { id: "tent", name: "Roof tent", note: "Hard-shell tent for two. Mounts on the roof rack.", price: 13500 },
-      { id: "lightbar", name: "LED light bar", note: "Roof-mounted, wired with a dash switch.", price: 2600 },
+    { id: "equipment", step: "equipment", title: "Exterior equipment", help: "Every truck comes with a raised air intake, sill protection, mud flaps and a rear step.", type: "many", options: [
+      { id: "winch", name: "Front bull bar", note: "Steel bar that guards the grille and lights.", price: 6500 },
+      { id: "rack", name: "Expedition roof cage", note: "Full-length cage with a roof platform.", price: 9800, weeks: 1 },
+      { id: "lightbar", name: "Roof spotlights", note: "Five spotlights on the cage, with a dash switch.", price: 3400, needs: "rack" },
+      { id: "cans", name: "Jerrycans and roof box", note: "Two jerrycans and a lockable box on the cage.", price: 2200, needs: "rack" },
       { id: "ladder", name: "Rear ladder", note: "Access to the roof. Station wagons only.", price: 1900, only: ["90", "110"] },
-      { id: "carrier", name: "Swing-away tyre carrier", note: "Takes the spare off the door. Station wagons only.", price: 4200, only: ["90", "110"] },
-      { id: "tint", name: "Rear window tint", note: "Cooler rear cabin and more privacy.", price: 1200 }
+      { id: "tint", name: "Window tint", note: "Cooler cabin and more privacy.", price: 1200 },
+      { id: "tent", name: "Roof tent", note: "Hard-shell tent for two, on the cage. Not shown in 3D.", price: 13500, needs: "rack" },
+      { id: "lift", name: "2\" suspension lift", note: "Uprated springs and shocks. Not shown in 3D.", price: 9500, weeks: 1 },
+      { id: "carrier", name: "Swing-away tyre carrier", note: "Takes the spare off the door. Not shown in 3D.", price: 4200, only: ["90", "110"] },
+      { id: "chequer", name: "Wing chequer plates", note: "Protects the wings and bonnet edges. Not shown in 3D.", price: 1400 }
     ]},
 
     { id: "seats", step: "interior", title: "Seats", type: "seat", options: [
@@ -128,19 +122,19 @@ window.SITE = {
      Optional "photo": a path such as "media/builds/liwa.jpg" shows the real photo instead of the drawing. */
   builds: [
     { name: "Liwa tourer", year: "Example build",
-      text: "Set up for two-day trips in the dunes: roof tent, fridge, raised intake and a safari roof against the heat.",
+      text: "Set up for two-day trips in the dunes: roof cage with tent, jerrycans, spotlights, a fridge and a safari roof against the heat.",
       config: { model: "110", engine: "td5", gearbox: "manual", paint: "sand", finish: "gloss", roof: "safari",
-        wheelStyle: "steel", wheelFinish: "white", tyres: "mt33",
-        equipment: ["snorkel", "chequer", "rack", "tent", "ladder", "lightbar"], seats: "tanleather", extras: ["ac", "fridge", "carplay"] } },
+        wheelFinish: "white", tyres: "mt33",
+        equipment: ["winch", "rack", "cans", "tent", "ladder", "lightbar"], seats: "tanleather", extras: ["ac", "fridge", "carplay"] } },
     { name: "Night shift", year: "Example build",
-      text: "Short wheelbase with a V8 and automatic, matte black on 35s. Weekends in the desert, weekdays in the city.",
+      text: "Short wheelbase with a V8 and automatic, matte black on 35s with red wheels. Weekends in the desert, weekdays in the city.",
       config: { model: "90", engine: "ls3", gearbox: "auto", paint: "black", finish: "matte", roof: "black",
-        wheelStyle: "beadlock", wheelFinish: "black", tyres: "mt35",
-        equipment: ["winch", "lift", "sliders", "snorkel", "lightbar"], seats: "blackleather", extras: ["ac", "sound", "carplay"] } },
-    { name: "Coastal pickup", year: "Example build",
-      text: "Double cab for boats, bikes and beach days, with a quiet cabin and tweed seats.",
-      config: { model: "130", engine: "puma", gearbox: "manual", paint: "gulf", finish: "gloss", roof: "white",
-        wheelStyle: "fivespoke", wheelFinish: "silver", tyres: "at32",
-        equipment: ["chequer", "rack", "tint"], seats: "tweed", extras: ["ac", "sound", "carplay"] } }
+        wheelFinish: "red", tyres: "mt35",
+        equipment: ["winch", "lift", "rack", "lightbar", "tint"], seats: "blackleather", extras: ["ac", "sound", "carplay"] } },
+    { name: "Coastal wagon", year: "Example build",
+      text: "Clean and simple: Gulf Blue, white roof, silver wheels, tinted glass and tweed seats.",
+      config: { model: "110", engine: "puma", gearbox: "manual", paint: "gulf", finish: "gloss", roof: "white",
+        wheelFinish: "silver", tyres: "at32",
+        equipment: ["chequer", "ladder", "tint"], seats: "tweed", extras: ["ac", "sound", "carplay"] } }
   ]
 };

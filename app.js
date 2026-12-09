@@ -16,7 +16,11 @@ function allowed(g, o, st){
 function fix(st){
   const notes = [];
   if (st.engine === 'ls3' && st.gearbox !== 'auto'){ st.gearbox = 'auto'; }
-  if (st.equipment.includes('tent') && !st.equipment.includes('rack')){ st.equipment.push('rack'); notes.push('Roof rack added: the tent mounts on it.'); }
+  for (const o of G('equipment').options){
+    if (o.needs && st.equipment.includes(o.id) && !st.equipment.includes(o.needs)){
+      st.equipment.push(o.needs); notes.push(`${O('equipment', o.needs).name} added: the ${o.name.toLowerCase()} mount on it.`);
+    }
+  }
   if (st.tyres === 'mt35' && !st.equipment.includes('lift')){ st.equipment.push('lift'); notes.push('2" lift added: 35" tyres need it.'); }
   const eq = G('equipment');
   st.equipment = st.equipment.filter(id => { const o = eq.options.find(x => x.id === id); return o && !allowed(eq, o, st); });
@@ -186,7 +190,7 @@ function car(c, scene){
   }
   b += `</g>`;
   s += b;
-  s += wheel(FX, wy, T, c.wheelStyle, wf, c.tyres !== 'at32') + wheel(RX, wy, T, c.wheelStyle, wf, c.tyres !== 'at32');
+  s += wheel(FX, wy, T, 'fivespoke', wf, c.tyres !== 'at32') + wheel(RX, wy, T, 'fivespoke', wf, c.tyres !== 'at32');
   s += `</g>`;
   return `<svg viewBox="60 70 930 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
 }
@@ -205,13 +209,39 @@ if (saved?.scene) scene = saved.scene;
 if (fromHash) step = S.steps.length - 1;
 
 let C3 = null;
-try { C3 = window.Car3D ? window.Car3D.create($('#stage')) : null; } catch(e){ C3 = null; }
+function showDrawing(){ $('#stage-svg').innerHTML = car(st, scene); }
+function load3D(){
+  const bar = $('#loading'), fill = bar.querySelector('i'), txt = bar.querySelector('span');
+  try {
+    C3 = window.Car3D ? window.Car3D.create($('#stage'), {
+      url: 'media/defender.glb',
+      onProgress: f => { fill.style.width = Math.round(f * 100) + '%'; txt.textContent = 'Loading 3D model ' + Math.round(f * 100) + '%'; },
+      onReady: () => {
+        bar.hidden = true; $('#stage-svg').hidden = true; $('.stagewrap').classList.add('is3d');
+        $('#views').hidden = false; $('#hint').hidden = false;
+        lastKey = ''; render(); ground(); C3.view(STEPVIEW[S.steps[step].id]);
+        setTimeout(galleryPics, 300);
+      },
+      onError: () => { C3 = null; bar.hidden = true; $('#stage').querySelector('canvas')?.remove(); render(); }
+    }) : null;
+  } catch(e){ C3 = null; }
+  bar.hidden = !C3;
+}
+function galleryPics(){
+  try {
+    const pics = C3.thumbs(S.builds.map(b => spec(clean(b.config))));
+    document.querySelectorAll('#gallery .pic').forEach((el, i) => {
+      if (S.builds[i].photo || !pics[i]) return;
+      el.innerHTML = `<img src="${pics[i]}" alt="${esc(S.builds[i].name)}, 3D view">`;
+    });
+  } catch(e){}
+}
 const STEPVIEW = { model: 'front34', engine: 'front', paint: 'front34', wheels: 'wheels', equipment: 'rear34', interior: 'interior', summary: 'front34' };
 function spec(c){
   const paint = O('paint', c.paint).hex;
   return { model: c.model, tyres: c.tyres, finish: c.finish, paint,
     roofKind: c.roof, roof: { body: paint, white: '#ecebe4', black: '#1e1f21', safari: '#ecebe4' }[c.roof],
-    wheel: c.wheelFinish === 'body' ? paint : O('wheelFinish', c.wheelFinish).hex, wheelStyle: c.wheelStyle,
+    wheel: c.wheelFinish === 'body' ? paint : O('wheelFinish', c.wheelFinish).hex,
     seats: O('seats', c.seats).colors, equip: c.equipment.slice() };
 }
 const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
@@ -227,7 +257,7 @@ function choose(gid, oid){
   if (g.type === 'many'){
     const i = st[gid].indexOf(oid);
     if (i >= 0){
-      if (gid === 'equipment' && oid === 'rack' && st.equipment.includes('tent')) st.equipment = st.equipment.filter(x => x !== 'tent');
+      if (gid === 'equipment') st.equipment = st.equipment.filter(x => O('equipment', x).needs !== oid);
       if (gid === 'equipment' && oid === 'lift' && st.tyres === 'mt35') st.tyres = 'mt33';
       st[gid].splice(i, 1);
     } else st[gid].push(oid);
@@ -295,15 +325,16 @@ function updateLinks(){
 function render(){
   const cur = S.steps[step];
   $('.stagewrap').dataset.scene = scene;
-  if (C3){ const k = JSON.stringify(st); if (k !== lastKey){ lastKey = k; C3.update(spec(st)); } }
-  else $('#stage').innerHTML = car(st, scene);
+  if (C3?.ready){ const k = JSON.stringify(st); if (k !== lastKey){ lastKey = k; C3.update(spec(st)); } }
+  else { $('#stage-svg').hidden = false; showDrawing(); }
   $('#cap-name').textContent = O('model', st.model).name;
+  $('#cap-note').textContent = C3?.ready && st.model !== '110' ? 'The 3D view shows the 110. Yours is built on the ' + st.model + '.' : '';
   $('#cap-spec').textContent = specLine(st);
   document.querySelectorAll('.scene button').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === scene));
   $('#tabs').innerHTML = S.steps.map((s, i) => `<button type="button" class="tab" role="tab" aria-selected="${i===step}" data-step="${i}">${esc(s.name)}</button>`).join('');
   let html = notes.map(n => `<p class="note">${esc(n)}</p>`).join('');
   if (cur.id === 'summary') html += summaryHTML();
-  else html += S.groups.filter(g => g.step === cur.id).map(g => `<fieldset class="grp"><legend>${esc(g.title)}</legend>${optHTML(g)}</fieldset>`).join('');
+  else html += S.groups.filter(g => g.step === cur.id).map(g => `<fieldset class="grp"><legend>${esc(g.title)}</legend>${g.help ? `<p class="help">${esc(g.help)}</p>` : ''}${optHTML(g)}</fieldset>`).join('');
   const panel = $('#panel'); const top = panel.scrollTop;
   panel.innerHTML = html; panel.scrollTop = top;
   const t = money(total(st));
@@ -370,8 +401,7 @@ $('#next').addEventListener('click', next);
 $('#mnext').addEventListener('click', next);
 document.querySelector('.scene').addEventListener('click', e => { const b = e.target.closest('[data-scene]'); if (b){ scene = b.dataset.scene; save(); render(); ground(); } });
 $('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b && C3) C3.view(b.dataset.view); });
-if (C3){
-  $('#views').hidden = false; $('#hint').hidden = false;
+{
   $('#stage').addEventListener('pointerdown', () => $('#hint').classList.add('gone'), { once: true });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ground);
   const tmo = new MutationObserver(ground); tmo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -392,17 +422,6 @@ const setS = () => document.documentElement.style.setProperty('--sh', sw.offsetH
 const hro = new ResizeObserver(() => { setH(); setS(); }); hro.observe(hdr); hro.observe(sw);
 
 $('#brand').textContent = S.brand; $('#foot-brand').textContent = S.brand;
-gallery(); contact(); render(); ground();
-if (C3){
-  C3.view(STEPVIEW[S.steps[step].id]);
-  setTimeout(() => {
-    try {
-      const pics = C3.thumbs(S.builds.map(b => spec(clean(b.config))));
-      document.querySelectorAll('#gallery .pic').forEach((el, i) => {
-        if (S.builds[i].photo || !pics[i]) return;
-        el.innerHTML = `<img src="${pics[i]}" alt="${esc(S.builds[i].name)}, 3D view">`;
-      });
-    } catch(e){}
-  }, 400);
-}
+gallery(); contact(); render();
+load3D();
 }

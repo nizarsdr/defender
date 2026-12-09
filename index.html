@@ -31,10 +31,12 @@
 
   <section class="cfg" aria-label="Configurator">
     <div class="stagewrap">
-      <div class="stage fig" id="stage" aria-label="Your Defender"></div>
+      <div class="stage fig" id="stage" aria-label="Your Defender"><div class="svgstage" id="stage-svg"></div></div>
+      <div class="loading" id="loading" hidden><span>Loading 3D model</span><b><i></i></b></div>
       <div class="cap">
         <strong id="cap-name"></strong>
         <span id="cap-spec"></span>
+        <span id="cap-note" class="capnote"></span>
       </div>
       <div class="views" id="views" role="group" aria-label="Camera" hidden>
         <button type="button" data-view="front34">Front</button>
@@ -106,6 +108,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/meshopt_decoder.js"></script>
 <script src="car3d.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

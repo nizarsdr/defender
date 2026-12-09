@@ -6,32 +6,49 @@ every choice and the price updates as they go. At the end they send the
 build as an enquiry (WhatsApp, email or a copied summary). Below the configurator is a gallery
 of finished builds that visitors can open in the configurator and change.
 
-The truck is a 3D model built in code (`car3d.js`), so the site owns it outright. Visitors drag
-to turn it, pinch or ctrl+scroll to zoom, and the camera moves to the part each step is about
-(wheels, equipment from the rear, the cabin for seats). The gallery pictures are rendered from the
-same model. Browsers without WebGL get the flat side-view drawing instead.
+The 3D truck is a purchased model of a classic Defender 110 (CGTrader, "Land Rover Defender
+Classic 110 With Interior", royalty-free licence, bought by the site owner). Visitors drag to turn it,
+pinch or ctrl+scroll to zoom, and the camera moves to the part each step is about. Paint, roof
+colour, finish, wheel colour, seat colour and window tint change on the model, and the bull bar,
+roof cage, spotlights, jerrycans and roof box, and ladder switch on and off. Options the model
+doesn't have (roof tent, lift, swing-away carrier, chequer plates, tyre sizes, the 90 and 130 bodies)
+can still be ordered and are marked "not shown in 3D". Browsers without WebGL, or if the model
+fails to load, get a flat side-view drawing instead. The gallery pictures are rendered from the
+same model.
 
 Plain static site: no build step, no cookies, no tracking, nothing loaded from other servers
 except the Google font.
 
-### Swapping in a bought 3D model later
+### The 3D model
 
-`car3d.js` takes a plain description of the build (colours, wheel style, list of equipment) and
-builds the truck from it. To use a purchased model instead, load it with three.js's GLTFLoader
-and map those same fields onto the model's parts: paint colour onto the body material, show or hide
-the snorkel, rack, tent and so on. The rest of the site doesn't change.
+`media/defender.glb` (4 MB) was made from the purchased 34 MB file with `tools/prepare-model.mjs`,
+which removes the stickers, the manufacturer logo on the wheel centres and the tyre lettering,
+thins out the roof cage, converts textures to WebP and compresses the geometry:
+
+```
+npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-transform/functions@3.10.1 meshoptimizer@0.20.0 sharp@0.33.5
+node tools/prepare-model.mjs original.glb media/defender.glb
+```
+
+The original files are attached to the repository's `model` release, not to the site.
+The paint colour is part of the model's photo textures, so `car3d.js` recolours it in a shader:
+pale, unsaturated pixels (the paint) take the chosen colour and keep their shading; the roof shell
+is its own material and takes the roof colour. Part names used for each option are listed at the
+top of `car3d.js`. Check the model's licence terms before using it anywhere other than this site.
 
 ```
 index.html   page layout and texts
 styles.css   look (colours, fonts, layout)
 data.js      business name, contact details, options, prices, showcase builds  <- edit this
 app.js       configurator logic and the flat truck drawing (fallback)
-car3d.js     the 3D truck and its viewer
-vendor/      three.js 0.149 (MIT licence), the 3D library, served from this site
+car3d.js     the 3D viewer: loads the model, recolours it, camera and controls
+media/       defender.glb, the prepared 3D model
+vendor/      three.js 0.147, its GLTF loader and the meshopt decoder (MIT licences)
+tools/       prepare-model.mjs, the script that prepared the model
 favicon.svg
 ```
 
-Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+Preview locally (the 3D model needs a web server, not a file opened from disk): `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 ## What to change before going live
 
