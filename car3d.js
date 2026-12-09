@@ -29,56 +29,55 @@ window.Car3D = (() => {
     g.addColorStop(0, '#fff'); g.addColorStop(.6, '#fff'); g.addColorStop(1, '#000');
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
-  const sandTex = canvasTex(256, 256, (x, w, h) => {
-    x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
-    let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-    for (let i = 0; i < 2600; i++){ x.fillStyle = `rgba(0,0,0,${rnd()*.07})`; x.fillRect(rnd()*w, rnd()*h, 2, 2); }
-  }, true);
-  sandTex.wrapS = sandTex.wrapT = T.RepeatWrapping; sandTex.repeat.set(10, 10);
 
   /* ---------- stage ---------- */
+  /* A photo studio for reflections: a dark room with large soft boxes overhead and long strip
+     lights at the sides, so paint and glass pick up the clean highlight lines of a car shoot. */
   function envMap(renderer){
     const s = new T.Scene();
-    const geo = new T.SphereGeometry(20, 32, 16), cols = [];
-    const top = new T.Color(0xcfe2ff), mid = new T.Color(0xf3e7d6), bot = new T.Color(0x7a5f43);
-    for (let i = 0; i < geo.attributes.position.count; i++){
-      const y = geo.attributes.position.getY(i) / 20, c = y > 0 ? mid.clone().lerp(top, y) : mid.clone().lerp(bot, -y);
-      cols.push(c.r, c.g, c.b);
-    }
-    geo.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
-    s.add(new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
-    const soft = new T.Mesh(new T.PlaneGeometry(14, 6), new T.MeshBasicMaterial({ color: 0xffffff })); soft.position.set(0, 12, 0); soft.rotation.x = Math.PI/2; s.add(soft);
-    const strip = new T.Mesh(new T.PlaneGeometry(10, 1.5), new T.MeshBasicMaterial({ color: 0xffffff })); strip.position.set(-4, 4, 12); strip.lookAt(0, 1, 0); s.add(strip);
+    s.add(new T.Mesh(new T.SphereGeometry(30, 32, 16), new T.MeshBasicMaterial({ color: 0x1b1b1a, side: T.BackSide })));
+    const floor = new T.Mesh(new T.CircleGeometry(30, 32), new T.MeshBasicMaterial({ color: 0x0c0c0b })); floor.rotation.x = -Math.PI/2; floor.position.y = -1; s.add(floor);
+    const light = (w, h, k, pos, look) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k), side: T.DoubleSide }));
+      m.position.set(...pos); m.lookAt(...look); s.add(m);
+    };
+    light(9, 3.2, 7, [0, 11, 0], [0, 0, 0]);            /* big soft box overhead */
+    light(16, .9, 9, [0, 4, 12], [0, 2, 0]);            /* strip lights left, right and back */
+    light(16, .9, 9, [0, 4, -12], [0, 2, 0]);
+    light(1.2, 9, 5, [-13, 4, 0], [0, 2, 0]);
+    light(1.6, 7, 3.5, [10, 5, 7], [0, 1, 0]);          /* soft fill, front three-quarter */
     const pm = new T.PMREMGenerator(renderer);
-    const rt = pm.fromScene(s, .03); pm.dispose();
+    const rt = pm.fromScene(s, .02); pm.dispose();
     return rt.texture;
   }
   function setup(r){
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .95;
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setClearColor(0, 0);
     return r;
   }
   function makeScene(renderer){
     const scene = new T.Scene();
     scene.environment = envMap(renderer);
-    scene.add(new T.HemisphereLight(0xfff3e0, 0x9a7a55, .5));
-    const sun = new T.DirectionalLight(0xfff0dc, 2);
-    sun.position.set(3.5, 7, 4.5); sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    scene.add(new T.HemisphereLight(0xffffff, 0x222220, .25));
+    const sun = new T.DirectionalLight(0xffffff, 1.6);     /* key light from above, soft shadow */
+    sun.position.set(2.5, 9, 3); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6;
     Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
-    sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+    sun.shadow.bias = -.0003; sun.shadow.normalBias = .02;
     scene.add(sun);
-    const groundMat = new T.MeshStandardMaterial({ color: 0xd6a36b, roughness: 1, map: sandTex, alphaMap: fadeTex, transparent: true, depthWrite: false });
-    const ground = new T.Mesh(new T.CircleGeometry(14, 64), groundMat); ground.rotation.x = -Math.PI/2; ground.position.y = -.002; scene.add(ground);
-    const catcher = new T.Mesh(new T.PlaneGeometry(16, 16), new T.ShadowMaterial({ opacity: .3 })); catcher.rotation.x = -Math.PI/2; catcher.receiveShadow = true; scene.add(catcher);
-    const contact = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .8 }));
+    const rim = new T.DirectionalLight(0xdfe6ff, .6); rim.position.set(-6, 3, -5); scene.add(rim);
+    const groundMat = new T.MeshStandardMaterial({ color: 0x0d0e0c, roughness: .9, metalness: 0, alphaMap: fadeTex, transparent: true, depthWrite: false });
+    const ground = new T.Mesh(new T.CircleGeometry(12, 64), groundMat); ground.rotation.x = -Math.PI/2; ground.position.y = -.002; scene.add(ground);
+    const catcher = new T.Mesh(new T.PlaneGeometry(16, 16), new T.ShadowMaterial({ opacity: .45 })); catcher.rotation.x = -Math.PI/2; catcher.receiveShadow = true; scene.add(catcher);
+    const contact = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .95 }));
     contact.rotation.x = -Math.PI/2; contact.position.y = .003; scene.add(contact);
     return { scene, ground, groundMat, contact };
   }
 
   const VIEWS = {
     front34: { az: .62, el: .16, zoom: 1 },
+    hero:    { az: .72, el: .05, zoom: 1.08 },
     front:   { az: .02, el: .08, zoom: .95 },
     side:    { az: Math.PI/2, el: .05, zoom: .95 },
     wheels:  { az: 1.1, el: .05, zoom: .9 },
@@ -136,6 +135,14 @@ window.Car3D = (() => {
     if (window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
     loader.load(opts.url, gltf => {
       const m = gltf.scene;
+      /* finish of each kind of part, for a photographic look */
+      const LOOK = {
+        black: { roughness: .62, envMapIntensity: .6 }, glossblack: { roughness: .22, envMapIntensity: 1 },
+        roof: { roughness: .4, envMapIntensity: 1 }, wheel: { metalness: .55, roughness: .32, envMapIntensity: 1.1 },
+        chrome: { roughness: .08, envMapIntensity: 1.4 }, alloy: { roughness: .25, envMapIntensity: 1.2 },
+        steel: { roughness: .45, envMapIntensity: .8 }, tyre: { color: 0x161616, roughness: .9, envMapIntensity: .35 },
+        mirror: { envMapIntensity: 1.5 }, letters: { envMapIntensity: 1.3 }
+      };
       const swap = new Map();
       m.traverse(o => {
         if (!o.isMesh) return;
@@ -145,17 +152,19 @@ window.Car3D = (() => {
       function prep(mt){
         if (swap.has(mt)) return swap.get(mt);
         let out = mt;
-        if (mt.name === 'paint'){        /* body paint gets a clear coat */
-          out = new T.MeshPhysicalMaterial({ name: 'paint', color: mt.color, roughness: .45, clearcoat: .8, clearcoatRoughness: .15 });
+        if (mt.name === 'paint'){        /* body paint: solid colour under a clear coat */
+          out = new T.MeshPhysicalMaterial({ name: 'paint', color: mt.color, roughness: .35, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.15 });
           mats.paint.push(out);
-        } else if (mt.name === 'roof') mats.roof.push(mt);
-        else if (mt.name === 'wheel') mats.wheel.push(mt);
-        else if (mt.name === 'glass'){
-          out = new T.MeshPhysicalMaterial({ name: 'glass', color: 0x1c262d, roughness: .04, metalness: 0, transparent: true, opacity: .72, envMapIntensity: .9, depthWrite: false, side: T.DoubleSide });
+        } else if (mt.name === 'glass'){
+          out = new T.MeshPhysicalMaterial({ name: 'glass', color: 0x0c1014, roughness: 0, metalness: 0, transparent: true, opacity: .8, envMapIntensity: 1.6, depthWrite: false, side: T.DoubleSide });
           mats.glass.push(out);
+        } else {
+          const l = LOOK[mt.name]; if (l) for (const [k, v] of Object.entries(l)) k === 'color' ? mt.color.set(v) : (mt[k] = v);
+          if (mt.name === 'roof') mats.roof.push(mt);
+          if (mt.name === 'wheel') mats.wheel.push(mt);
         }
         if (!out.transparent) out.depthWrite = true;
-        out.envMapIntensity = out.envMapIntensity ?? .8;
+        out.envMapIntensity = out.envMapIntensity ?? 1;
         swap.set(mt, out); return out;
       }
       scene.add(m); car = m;
@@ -171,12 +180,12 @@ window.Car3D = (() => {
     }, e => { if (e.total) opts.onProgress && opts.onProgress(e.loaded / e.total); }, err => { opts.onError && opts.onError(err); });
 
     function apply(spec){
-      const fin = { gloss: [.4, .8], satin: [.62, .2], matte: [.9, 0] }[spec.finish] || [.5, .5];
+      const fin = { gloss: [.3, 1], satin: [.55, .35], matte: [.85, 0] }[spec.finish] || [.4, .6];
       for (const mt of mats.paint){ mt.color.set(spec.paint); mt.roughness = fin[0]; mt.clearcoat = fin[1]; }
       for (const mt of mats.roof){ mt.color.set(spec.roofKind === 'body' ? spec.paint : spec.roof); mt.roughness = spec.roofKind === 'body' ? fin[0] : .55; }
       for (const mt of mats.wheel){ mt.color.set(spec.wheel); }
       const tint = spec.equip.includes('tint');
-      for (const mt of mats.glass){ mt.opacity = tint ? .9 : .72; mt.color.set(tint ? '#050608' : '#1c262d'); }
+      for (const mt of mats.glass){ mt.opacity = tint ? .93 : .8; mt.color.set(tint ? '#030405' : '#0c1014'); }
       dirty = true;
     }
     function update(spec){ pending = spec; if (api.ready) apply(spec); }

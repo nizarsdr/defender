@@ -186,7 +186,7 @@ function seatIcon(cols){
 }
 
 /* ---------- state ---------- */
-let st, step = 0, scene = 'desert', notes = [];
+let st, step = 0, scene = 'studio', notes = [];
 const fromHash = location.hash.startsWith('#build=') ? decode(location.hash.slice(7)) : null;
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
@@ -355,7 +355,7 @@ function gallery(){
   $('#gallery').innerHTML = S.builds.map((b, i) => {
     const c = clean(b.config);
     const pic = b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">` : car(c, 'studio');
-    return `<article class="card"><div class="pic">${pic}</div><div class="body"><h3>${esc(b.name)}</h3><p class="meta">${esc(O('model', c.model).name)} · ${esc(b.year || '')}</p><p>${esc(b.text)}</p><p class="meta">${esc(specLine(c))}</p><div class="row"><b>From ${money(total(c))}</b><button type="button" class="ghost" data-build="${i}">Open in configurator</button></div></div></article>`;
+    return `<article class="card"><div class="num"><span>${String(i + 1).padStart(2, '0')}</span>${esc(O('model', c.model).name)}</div><div class="pic">${pic}</div><div class="body"><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p><p class="meta">${esc(specLine(c))} · ${esc(b.year || '')}</p><div class="row"><b>From ${money(total(c))}</b><button type="button" class="link" data-build="${i}">Open in configurator</button></div></div></article>`;
   }).join('');
 }
 function contact(){
@@ -402,6 +402,8 @@ addEventListener('hashchange', () => {
   if (location.hash.startsWith('#build=')){ const d = decode(location.hash.slice(7)); if (d){ st = clean(d); save(); go(S.steps.length - 1); } }
 });
 const hdr = $('.top');
+const solid = () => { const past = scrollY > $('#hero').offsetHeight - hdr.offsetHeight - 10; hdr.classList.toggle('solid', past); document.body.classList.toggle('past', past); };
+addEventListener('scroll', solid, { passive: true }); solid();
 const setH = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
 const sw = $('.stagewrap');
 const setS = () => document.documentElement.style.setProperty('--sh', sw.offsetHeight + 'px');

@@ -10,24 +10,44 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=Newsreader:opsz,wght@6..72,300..400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#configure" id="brand">Saif Overland</a>
+  <a class="brand" href="#hero" id="brand">Saif Overland</a>
   <nav class="links" aria-label="Main">
     <a href="#configure">Configure</a>
     <a href="#builds">Builds</a>
-    <a href="#process">How it works</a>
+    <a href="#process">Process</a>
     <a href="#contact">Contact</a>
   </nav>
+  <a class="btn line top-cta" href="#configure">Start a build <span aria-hidden="true">↗</span></a>
 </header>
 
 <main>
-  <section class="intro band" id="configure">
-    <h1>Build your Defender</h1>
-    <p>Every truck is sourced, restored and built to order. Choose how yours should look and drive, and we will come back to you with a quote.</p>
+  <section class="hero" id="hero">
+    <img class="hero-img" src="media/hero.webp" alt="" width="2400" height="1350" fetchpriority="high">
+    <div class="hero-in">
+      <h1 class="display">Built to<br>order.</h1>
+      <p class="serif lead">Classic Defenders, restored and specified by you.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn solid" href="#configure">Configure yours <span aria-hidden="true">↗</span></a>
+      <a class="btn line" href="#builds">View recent builds <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-foot">
+      <span class="eyebrow">Restored and custom-built Defenders</span>
+      <a href="#process">How a build works</a>
+    </div>
+  </section>
+
+  <section class="sec" id="configure">
+    <div class="label"><span>01</span>Build your Defender</div>
+    <div class="sec-title">
+      <h2 class="display">Specify<br>yours.</h2>
+      <p class="serif">Every choice updates the truck and the price.</p>
+    </div>
   </section>
 
   <section class="cfg" aria-label="Configurator">
@@ -47,8 +67,8 @@
       </div>
       <p class="hint" id="hint" hidden>Drag to turn</p>
       <div class="scene" role="group" aria-label="Background">
-        <button type="button" data-scene="desert">Desert</button>
         <button type="button" data-scene="studio">Studio</button>
+        <button type="button" data-scene="desert">Daylight</button>
       </div>
     </div>
 
@@ -68,36 +88,44 @@
       </div>
     </div>
   </section>
-  <p class="band fine">Prices are estimates for a fully restored truck and are confirmed in the quote. Vehicles are restored originals, independently built; not affiliated with the original manufacturer.</p>
+  <p class="fine">Prices are estimates for a fully restored truck and are confirmed in the quote. Vehicles are restored originals, independently built; not affiliated with the original manufacturer.</p>
 
-  <section class="builds band" id="builds">
-    <div class="sec-head">
-      <h2>Recent builds</h2>
-      <p>Open any build in the configurator and change it to suit you.</p>
+  <section class="sec" id="builds">
+    <div class="label"><span>02</span>Recent builds</div>
+    <div class="sec-title">
+      <h2 class="display">Built for<br>their owners.</h2>
+      <p class="serif">Open any build in the configurator and make it yours.</p>
     </div>
     <div class="grid" id="gallery"></div>
   </section>
 
-  <section class="process band" id="process">
-    <h2>How a build works</h2>
-    <ol class="steps">
-      <li><h3>Find the right truck</h3><p>We source a solid original with a straight chassis and its history checked, matched to the body style you chose.</p></li>
-      <li><h3>Strip and restore</h3><p>Down to the chassis. Rust repaired or replaced, axles, brakes and suspension rebuilt, engine rebuilt or swapped.</p></li>
-      <li><h3>Build it your way</h3><p>Paint, wheels, equipment and interior fitted to your spec. You get photos at every stage.</p></li>
-      <li><h3>Handover</h3><p>Road test, registration support and a walk-through of everything on your truck.</p></li>
+  <section class="sec dark" id="process">
+    <div class="label"><span>03</span>The process</div>
+    <div class="sec-title">
+      <h2 class="display">Ground-up.<br>No shortcuts.</h2>
+      <p class="serif">From a solid original to the truck you specified.</p>
+    </div>
+    <ol class="rows">
+      <li><span class="n">01</span><h3 class="serif">Find the right truck</h3><p>We source a solid original with a straight chassis and its history checked, matched to the body style you chose.</p></li>
+      <li><span class="n">02</span><h3 class="serif">Strip and restore</h3><p>Down to the chassis. Rust repaired or replaced, axles, brakes and suspension rebuilt, engine rebuilt or swapped.</p></li>
+      <li><span class="n">03</span><h3 class="serif">Build it your way</h3><p>Paint, wheels, equipment and interior fitted to your specification, with photos at every stage.</p></li>
+      <li><span class="n">04</span><h3 class="serif">Handover</h3><p>Road test, registration support and a walk-through of everything on your truck.</p></li>
     </ol>
   </section>
 
-  <section class="contact band" id="contact">
-    <div>
-      <h2>Talk to Saif</h2>
-      <p>Not sure what to choose? Send a message with how you will use the truck and we will suggest a build.</p>
+  <section class="sec" id="contact">
+    <div class="label"><span>04</span>Contact</div>
+    <div class="contact">
+      <div class="sec-title">
+        <h2 class="display">Talk to<br>Saif.</h2>
+        <p class="serif">Tell us how you will use the truck and we will suggest a build.</p>
+      </div>
+      <ul class="clist" id="clist"></ul>
     </div>
-    <ul class="clist" id="clist"></ul>
   </section>
 </main>
 
-<footer class="foot band">
+<footer class="foot">
   <span id="foot-brand">Saif Overland</span>
   <span>Restored and custom-built Defenders</span>
 </footer>

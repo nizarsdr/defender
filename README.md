@@ -36,6 +36,9 @@ npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-
 node tools/prepare-model.mjs raw.glb media/defender.glb 0.5
 ```
 
+`media/hero.webp` is a still rendered from the same model in the site's studio lighting.
+`tools/cap-badge.mjs` makes the wheel-centre picture (a small badge on a silver cap).
+
 Check the model's licence terms before using it anywhere other than this site.
 
 ```

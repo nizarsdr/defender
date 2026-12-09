@@ -5,7 +5,7 @@ window.prep=function(m,diag){
   const black=M({color:0x121212,roughness:.75,name:'black'}), gloss=M({color:0x0b0b0b,roughness:.35,name:'glossblack'});
   const roof=M({color:0xf2f2ee,roughness:.6,name:'roof'}), wheel=M({color:0x1c1c1c,metalness:.4,roughness:.45,name:'wheel'});
   const chrome=M({color:0xdddddd,metalness:1,roughness:.18,name:'chrome'}), alloy=M({color:0xb9bcc0,metalness:.85,roughness:.35,name:'alloy'});
-  const steel=M({color:0x5a5a5a,metalness:.7,roughness:.5,name:'steel'}), tyre=M({color:0x1a1a1a,roughness:.92,name:'tyre'});
+  const steel=M({color:0x5a5a5a,metalness:.7,roughness:.5,name:'steel'}), tyre=M({color:0x1c1c1c,roughness:.88,name:'tyre'});
   const glass=new THREE.MeshPhysicalMaterial({color:0x10151a,metalness:0,roughness:.05,transparent:true,opacity:.72,name:'glass'});
   const lens=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transparent:true,opacity:.35,name:'lens'});
   const red=M({color:0x9a1010,roughness:.25,name:'redlens'}), amber=M({color:0xd27a10,roughness:.25,name:'amber'});
@@ -14,12 +14,13 @@ window.prep=function(m,diag){
   const TL=new THREE.TextureLoader(); const tex=f=>{const x=TL.load(f);x.encoding=THREE.sRGBEncoding;return x;};
   const badge=M({map:tex('lrlogo.png'),metalness:.3,roughness:.3,name:'badge'});
   const sidebadge=M({map:tex('sidebadge.png'),metalness:.6,roughness:.35,name:'sidebadge'});
+  const capbadge=M({map:tex('capbadge.png'),metalness:.75,roughness:.3,name:'capbadge'});
   const letters=M({color:0xd8d8d8,metalness:1,roughness:.25,name:'letters'});
   const DROP='DROP';
   const map={'Main Paint':paint,'Silver.003':letters,'Main Black':black,'Black':black,'Dark black':gloss,'Plastic Blac':black,'Matt Black.001':black,'Metal - Blac':black,'Black light':gloss,
    'Shock absobe':steel,'Chrome':chrome,'Metal - Chro':chrome,'Silver.002':alloy,'Metal.001':steel,'Rough Chrome.001':alloy,
    'Glass':lens,'Glass Light':glass,'Clear Glass':lens,'Clear Glass.':lens,'Mirror Glass.001':mirror,'Red Light.001':red,'Red Chrome.001':red,'matt trans.001':amber,
-   'Tire.002':tyre,'Tire.003':tyre,'Brake Disc':steel,'Brake Hub':steel,'Material.002':steel,'Logo':badge,'LR Logo':badge,'side logo.001':sidebadge,'Material.001':gloss,'Material.003':black,'Plastic.001':black,'':black};
+   'Tire.002':tyre,'Tire.003':tyre,'Brake Disc':steel,'Brake Hub':steel,'Material.002':steel,'Logo':capbadge,'LR Logo':badge,'side logo.001':sidebadge,'Material.001':gloss,'Material.003':black,'Plastic.001':black,'':black};
   const WHEELS=['Circle007','Circle002','Circle012','Circle000','Circle005'];
   const ROOFY=225, drop=[], v=new THREE.Vector3();
   m.traverse(o=>{ if(!o.isMesh) return;
