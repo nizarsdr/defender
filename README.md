@@ -1,8 +1,8 @@
 # Defender configurator
 
 Website where customers build their own restored classic Defender. They pick the body
-style, engine, paint, roof, wheels, tyres, equipment and interior. An illustrated side view of
-the truck redraws with every choice and the price updates as they go. At the end they send the
+style, engine, paint, roof, wheels, tyres, equipment and interior. The 3D truck updates with
+every choice and the price updates as they go. At the end they send the
 build as an enquiry (WhatsApp, email or a copied summary). Below the configurator is a gallery
 of finished builds that visitors can open in the configurator and change.
 
