@@ -197,7 +197,7 @@ window.Car3D = (() => {
       if (reduce || !api.ready){ Object.assign(cur, to); dirty = true; return; }
       goal = { from: { ...cur }, to, daz, t0: performance.now() };
     }
-    function setGround(col){ groundMat.color.set(col); dirty = true; }
+    function setGround(col){ groundMat.visible = col !== 'none'; if (col !== 'none') groundMat.color.set(col); dirty = true; }  /* 'none': shadow only, for cut-out renders */
 
     /* drag to turn, wheel or pinch to zoom */
     const pts = new Map(); let pinch0 = 0, user0 = 1;

@@ -36,7 +36,7 @@ npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-
 node tools/prepare-model.mjs raw.glb media/defender.glb 0.5
 ```
 
-`media/hero.webp` is a still rendered from the same model in the site's studio lighting.
+`media/hero-cut.webp` is the truck rendered from the same model on a transparent background (Bronze Green, Limestone roof).
 `tools/cap-badge.mjs` makes the wheel-centre picture (a small badge on a silver cap).
 
 Check the model's licence terms before using it anywhere other than this site.
@@ -60,6 +60,17 @@ Preview locally (the 3D model needs a web server, not a file opened from disk): 
 All in `data.js`:
 
 - **brand**: the business name used in enquiry messages ("L’Atelier"). The logo itself is in `media/brand/`.
+
+## Brand
+
+L’Atelier Defender Works. The identity borrows from the truck itself: a riveted aluminium plate for the logo,
+chassis-plate stamping, Ordnance Survey contour lines and a workshop job card.
+
+- Colours: Bronze Green `#3c4a39`, Limestone `#ebe5d3`, ink `#1c1e1a`, signal red `#a8322a` (stamps only).
+- Type: Archivo condensed extra-bold (headlines), Libre Caslon Text (the softer line), IBM Plex Mono (labels). All on Google Fonts.
+- `media/brand/`: `plate.svg` (main logo), `wordmark.svg` (header), `monogram.svg` (L’A plate), `favicon.svg`,
+  `icon-180.png`, `share.jpg` (link preview), `contours-*.svg` (map texture). Logos use `currentColor`, so they take any colour.
+- `tools/brand-logos.js` redraws the logos from the font files; `tools/contours.mjs` redraws the contour texture.
 - **contact**: WhatsApp number (digits only, with country code), email, phone, workshop
   location, Instagram. Leave a field empty to hide it. Once `whatsapp` is set, the summary step
   gets a "Send on WhatsApp" button that opens WhatsApp with the whole build written out.

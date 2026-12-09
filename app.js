@@ -355,7 +355,7 @@ function gallery(){
   $('#gallery').innerHTML = S.builds.map((b, i) => {
     const c = clean(b.config);
     const pic = b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">` : car(c, 'studio');
-    return `<article class="card"><div class="num"><span>${String(i + 1).padStart(2, '0')}</span>${esc(O('model', c.model).name)}</div><div class="pic">${pic}</div><div class="body"><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p><p class="meta">${esc(specLine(c))} · ${esc(b.year || '')}</p><div class="row"><b>From ${money(total(c))}</b><button type="button" class="link" data-build="${i}">Open in configurator</button></div></div></article>`;
+    return `<article class="card"><div class="num"><span>Build No. ${String(i + 1).padStart(2, '0')}</span>${esc(O('model', c.model).name)}</div><div class="pic">${pic}</div><div class="body"><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p><p class="meta">${esc(specLine(c))} · ${esc(b.year || '')}</p><div class="row"><b>From ${money(total(c))}</b><button type="button" class="link" data-build="${i}">Open in configurator</button></div></div></article>`;
   }).join('');
 }
 function contact(){

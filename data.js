@@ -17,7 +17,7 @@ window.SITE = {
 
   defaults: {
     model: "90", engine: "300tdi", gearbox: "manual",
-    paint: "sand", finish: "gloss", roof: "white",
+    paint: "oasis", finish: "gloss", roof: "white",
     wheelFinish: "black", tyres: "at32",
     equipment: [], seats: "blackcloth", extras: ["ac"]
   },
@@ -41,15 +41,15 @@ window.SITE = {
     ]},
 
     { id: "paint", step: "paint", title: "Paint", type: "paint", options: [
-      { id: "sand",   name: "Liwa Sand",      hex: "#c8ab7c", price: 0 },
-      { id: "bone",   name: "Bone White",     hex: "#e9e5d9", price: 0 },
-      { id: "oasis",  name: "Oasis Green",    hex: "#33503f", price: 0 },
-      { id: "graph",  name: "Graphite",       hex: "#45494d", price: 0 },
-      { id: "dune",   name: "Dune Grey",      hex: "#9b978d", price: 0 },
-      { id: "gulf",   name: "Gulf Blue",      hex: "#2f5f80", price: 0 },
-      { id: "olive",  name: "Desert Olive",   hex: "#67673f", price: 2500 },
-      { id: "ember",  name: "Ember Red",      hex: "#9b2d24", price: 2500 },
-      { id: "black",  name: "Stealth Black",  hex: "#1e1f21", price: 2500 },
+      { id: "sand",   name: "Cotswold Stone",      hex: "#c8ab7c", price: 0 },
+      { id: "bone",   name: "Limestone",     hex: "#e9e5d9", price: 0 },
+      { id: "oasis",  name: "Bronze Green",    hex: "#3c4a39", price: 0 },
+      { id: "graph",  name: "Admiralty Grey",       hex: "#45494d", price: 0 },
+      { id: "dune",   name: "Downland Grey",      hex: "#9b978d", price: 0 },
+      { id: "gulf",   name: "Pembroke Blue",      hex: "#2f5f80", price: 0 },
+      { id: "olive",  name: "Highland Olive",   hex: "#67673f", price: 2500 },
+      { id: "ember",  name: "Pillar Box Red",      hex: "#9b2d24", price: 2500 },
+      { id: "black",  name: "Coal Black",  hex: "#1e1f21", price: 2500 },
       { id: "orange", name: "Signal Orange",  hex: "#d8642a", price: 4500 }
     ]},
     { id: "finish", step: "paint", title: "Finish", type: "one", options: [
@@ -127,7 +127,7 @@ window.SITE = {
         wheelFinish: "red", tyres: "mt35",
         equipment: ["lift", "tint"], seats: "blackleather", extras: ["ac", "sound", "carplay"] } },
     { name: "Coastal wagon", year: "Example build",
-      text: "Clean and simple: Gulf Blue, white roof, silver wheels, tinted glass and tweed seats.",
+      text: "Clean and simple: Pembroke Blue, white roof, silver wheels, tinted glass and tweed seats.",
       config: { model: "90", engine: "puma", gearbox: "manual", paint: "gulf", finish: "gloss", roof: "white",
         wheelFinish: "silver", tyres: "at32",
         equipment: ["chequer", "ladder", "tint"], seats: "tweed", extras: ["ac", "sound", "carplay"] } }
