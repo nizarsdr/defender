@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Defender</title>
+<meta name="claude:search" content="A configurator website for custom-built classic Defender 4x4s. Visitors pick a body style, engine, paint, roof, wheels, tyres, exterior equipment and interior, and watch an illustrated side view of the truck update with a running price, then send the build as an enquiry. It also shows a gallery of finished builds. Like a car maker's build-and-price tool, set in the desert.">
+<meta name="description" content="Choose the body, engine, paint, wheels and equipment, see your Defender take shape and send the build for a quote.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#configure" id="brand">Saif Overland</a>
+  <nav class="links" aria-label="Main">
+    <a href="#configure">Configure</a>
+    <a href="#builds">Builds</a>
+    <a href="#process">How it works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro band" id="configure">
+    <h1>Build your Defender</h1>
+    <p>Every truck is sourced, restored and built to order. Choose how yours should look and drive, and we will come back to you with a quote.</p>
+  </section>
+
+  <section class="cfg" aria-label="Configurator">
+    <div class="stagewrap">
+      <div class="stage fig" id="stage" role="img" aria-label="Drawing of your Defender"></div>
+      <div class="cap">
+        <strong id="cap-name"></strong>
+        <span id="cap-spec"></span>
+      </div>
+      <div class="scene" role="group" aria-label="Background">
+        <button type="button" data-scene="desert">Desert</button>
+        <button type="button" data-scene="studio">Studio</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Steps"></div>
+      <div class="opts-wrap" id="panel"></div>
+      <div class="bar">
+        <div class="sum">
+          <span class="lbl">Estimated price</span>
+          <strong id="total"></strong>
+          <span class="weeks" id="weeks"></span>
+        </div>
+        <div class="navb">
+          <button type="button" id="back" class="ghost">Back</button>
+          <button type="button" id="next" class="go">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="band fine">Prices are estimates for a fully restored truck and are confirmed in the quote. Vehicles are restored originals, independently built; not affiliated with the original manufacturer.</p>
+
+  <section class="builds band" id="builds">
+    <div class="sec-head">
+      <h2>Recent builds</h2>
+      <p>Open any build in the configurator and change it to suit you.</p>
+    </div>
+    <div class="grid" id="gallery"></div>
+  </section>
+
+  <section class="process band" id="process">
+    <h2>How a build works</h2>
+    <ol class="steps">
+      <li><h3>Find the right truck</h3><p>We source a solid original with a straight chassis and its history checked, matched to the body style you chose.</p></li>
+      <li><h3>Strip and restore</h3><p>Down to the chassis. Rust repaired or replaced, axles, brakes and suspension rebuilt, engine rebuilt or swapped.</p></li>
+      <li><h3>Build it your way</h3><p>Paint, wheels, equipment and interior fitted to your spec. You get photos at every stage.</p></li>
+      <li><h3>Handover</h3><p>Road test, registration support and a walk-through of everything on your truck.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact band" id="contact">
+    <div>
+      <h2>Talk to Saif</h2>
+      <p>Not sure what to choose? Send a message with how you will use the truck and we will suggest a build.</p>
+    </div>
+    <ul class="clist" id="clist"></ul>
+  </section>
+</main>
+
+<footer class="foot band">
+  <span id="foot-brand">Saif Overland</span>
+  <span>Restored and custom-built Defenders</span>
+</footer>
+
+<div class="bar-mobile" id="mbar">
+  <div><span class="lbl">Estimated</span><strong id="mtotal"></strong></div>
+  <button type="button" id="mnext" class="go">Next</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
