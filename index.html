@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build Your Defender</title>
+<title>L’Atelier · Build your Defender</title>
 <meta name="claude:search" content="A configurator website for custom-built classic Defender 4x4s. Visitors pick a body style, engine, paint, roof, wheels, tyres, exterior equipment and interior, and turn a 3D model of the truck that updates with a running price, then send the build as an enquiry. It also shows a gallery of finished builds. Like a car maker's build-and-price tool, set in the desert.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Choose the body, engine, paint, wheels and equipment, see your Defender take shape and send the build for a quote.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/brand/icon-180.png">
+<meta name="theme-color" content="#111210">
+<meta property="og:title" content="L’Atelier · Build your Defender">
+<meta property="og:description" content="Classic Defenders, restored and specified by you.">
+<meta property="og:image" content="https://defender-configurator.vercel.app/media/brand/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=Newsreader:opsz,wght@6..72,300..400&display=swap" rel="stylesheet">
@@ -15,7 +22,7 @@
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#hero" id="brand">Saif Overland</a>
+  <a class="brand" href="#hero" aria-label="L’Atelier, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 74" fill="currentColor" aria-hidden="true"><path d="M63 72L11.30 72L11.30 3.40L20.10 3.40L20.10 64.20L63 64.20M84.10 24.85L83.55 23.70Q87.60 21.45 90.05 19.25Q92.50 17.05 93.60 15.05Q94.70 13.05 94.70 11.50Q94.70 10.25 94.10 9.40Q93.50 8.55 92.67 8Q91.85 7.45 91.22 7.05Q90.60 6.65 90.60 6.40Q90.60 5.35 91.28 4.27Q91.95 3.20 93.20 2.47Q94.45 1.75 96.10 1.75Q98.05 1.75 99.17 2.95Q100.30 4.15 100.30 6.40Q100.30 9.35 98.47 12.55Q96.65 15.75 93.05 18.88Q89.45 22 84.10 24.85M115.50 72L106.30 72L141.40 3.40L151.90 3.40L187 72L177.30 72L168.30 54.40L124.50 54.40L115.50 72M139.30 25L128.20 47L164.60 47L153.50 25Q152.80 23.80 151.90 21.90Q151 20 150.05 17.95Q149.10 15.90 148.25 14.10Q147.40 12.30 146.80 11.20L146 11.20Q145 13.40 143.65 16.15Q142.30 18.90 141.15 21.30Q140 23.70 139.30 25M253.50 72L244.70 72L244.70 11.20L213.40 11.20L213.40 3.40L284.80 3.40L284.80 11.20L253.50 11.20M386.60 72L319 72L319 3.40L385.80 3.40L385.80 10.90L327.80 10.90L327.80 33L380.20 33L380.20 40.60L327.80 40.60L327.80 64.40L386.60 64.40M477.80 72L426.10 72L426.10 3.40L434.90 3.40L434.90 64.20L477.80 64.20M521.70 72L512.90 72L512.90 3.40L521.70 3.40M631.90 72L564.30 72L564.30 3.40L631.10 3.40L631.10 10.90L573.10 10.90L573.10 33L625.50 33L625.50 40.60L573.10 40.60L573.10 64.40L631.90 64.40M680.20 72L671.40 72L671.40 3.40L721.60 3.40Q728.30 3.40 732.85 6.05Q737.40 8.70 739.75 13.25Q742.10 17.80 742.10 23.60Q742.10 30.20 738.70 35.35Q735.30 40.50 728.90 42.60L743.90 72L733.90 72L719.80 44.10L680.20 44.10L680.20 72M680.20 10.90L680.20 36.60L719.90 36.60Q726.10 36.60 729.60 32.95Q733.10 29.30 733.10 23.70Q733.10 19.80 731.55 16.95Q730 14.10 727.05 12.50Q724.10 10.90 719.90 10.90"/></svg></a>
   <nav class="links" aria-label="Main">
     <a href="#configure">Configure</a>
     <a href="#builds">Builds</a>
@@ -37,7 +44,7 @@
       <a class="btn line" href="#builds">View recent builds <span aria-hidden="true">↗</span></a>
     </div>
     <div class="hero-foot">
-      <span class="eyebrow">Restored and custom-built Defenders</span>
+      <span class="eyebrow">L’Atelier · Defender restoration</span>
       <a href="#process">How a build works</a>
     </div>
   </section>
@@ -117,7 +124,7 @@
     <div class="label"><span>04</span>Contact</div>
     <div class="contact">
       <div class="sec-title">
-        <h2 class="display">Talk to<br>Saif.</h2>
+        <h2 class="display">Visit the<br>atelier.</h2>
         <p class="serif">Tell us how you will use the truck and we will suggest a build.</p>
       </div>
       <ul class="clist" id="clist"></ul>
@@ -126,8 +133,13 @@
 </main>
 
 <footer class="foot">
-  <span id="foot-brand">Saif Overland</span>
-  <span>Restored and custom-built Defenders</span>
+  <div class="foot-top">
+    <span class="seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="100" cy="100" r="98" stroke-width="2"/><circle cx="100" cy="100" r="90" stroke-width=".75"/><path transform="translate(27.37 140.72) scale(1.05)" d="M58.35-19L53.10 2.55L52.75 2.55L48.20 0L13.45 0L13.45-2.05L51.90-2.05L47.70-1.20L57.50-19.25L58.35-19M27.75-70.60L18.65-68.95L18.65 0L3.15 0L3.15-0.90L12.25-2.60L12.25-68.95L3.15-70.60L3.15-71.50L27.75-71.50M59.95-49.15L58.95-50.25Q63.10-52.85 65.03-55.62Q66.95-58.40 66.95-61.60Q66.95-63.10 66.05-64.12Q65.15-65.15 64-65.83Q62.85-66.50 61.95-66.92Q61.05-67.35 61.05-67.65Q61.05-69.70 62.38-70.98Q63.70-72.25 65.75-72.25Q68.30-72.25 69.93-70.45Q71.55-68.65 71.55-65.20Q71.55-62.30 70.15-59.43Q68.75-56.55 66.18-53.95Q63.60-51.35 59.95-49.15M113.10-28.85L80.80-28.85L80.80-30.90L113.10-30.90L113.10-28.85M97.70-72.50L126.55-2.60L135.20-0.90L135.20 0L110.80 0L110.80-0.90L119.95-2.55L94.55-64.70L95.45-64.70L72.10-2.70L81.40-0.90L81.40 0L61.20 0L61.20-0.90L69.80-2.75L96.30-72.50" fill="currentColor" stroke="none"/></svg></span>
+    <p class="serif">Classic Defenders, restored by hand <br>and specified by their owners.</p>
+    <nav aria-label="Footer"><a href="#configure">Configure</a><a href="#builds">Builds</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="foot-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 74" fill="currentColor" aria-hidden="true"><path d="M63 72L11.30 72L11.30 3.40L20.10 3.40L20.10 64.20L63 64.20M84.10 24.85L83.55 23.70Q87.60 21.45 90.05 19.25Q92.50 17.05 93.60 15.05Q94.70 13.05 94.70 11.50Q94.70 10.25 94.10 9.40Q93.50 8.55 92.67 8Q91.85 7.45 91.22 7.05Q90.60 6.65 90.60 6.40Q90.60 5.35 91.28 4.27Q91.95 3.20 93.20 2.47Q94.45 1.75 96.10 1.75Q98.05 1.75 99.17 2.95Q100.30 4.15 100.30 6.40Q100.30 9.35 98.47 12.55Q96.65 15.75 93.05 18.88Q89.45 22 84.10 24.85M115.50 72L106.30 72L141.40 3.40L151.90 3.40L187 72L177.30 72L168.30 54.40L124.50 54.40L115.50 72M139.30 25L128.20 47L164.60 47L153.50 25Q152.80 23.80 151.90 21.90Q151 20 150.05 17.95Q149.10 15.90 148.25 14.10Q147.40 12.30 146.80 11.20L146 11.20Q145 13.40 143.65 16.15Q142.30 18.90 141.15 21.30Q140 23.70 139.30 25M253.50 72L244.70 72L244.70 11.20L213.40 11.20L213.40 3.40L284.80 3.40L284.80 11.20L253.50 11.20M386.60 72L319 72L319 3.40L385.80 3.40L385.80 10.90L327.80 10.90L327.80 33L380.20 33L380.20 40.60L327.80 40.60L327.80 64.40L386.60 64.40M477.80 72L426.10 72L426.10 3.40L434.90 3.40L434.90 64.20L477.80 64.20M521.70 72L512.90 72L512.90 3.40L521.70 3.40M631.90 72L564.30 72L564.30 3.40L631.10 3.40L631.10 10.90L573.10 10.90L573.10 33L625.50 33L625.50 40.60L573.10 40.60L573.10 64.40L631.90 64.40M680.20 72L671.40 72L671.40 3.40L721.60 3.40Q728.30 3.40 732.85 6.05Q737.40 8.70 739.75 13.25Q742.10 17.80 742.10 23.60Q742.10 30.20 738.70 35.35Q735.30 40.50 728.90 42.60L743.90 72L733.90 72L719.80 44.10L680.20 44.10L680.20 72M680.20 10.90L680.20 36.60L719.90 36.60Q726.10 36.60 729.60 32.95Q733.10 29.30 733.10 23.70Q733.10 19.80 731.55 16.95Q730 14.10 727.05 12.50Q724.10 10.90 719.90 10.90"/></svg></div>
+  <div class="foot-base"><span>© <span id="yr">2026</span> L’Atelier</span><span>Defender · Restoration</span></div>
 </footer>
 
 <div class="bar-mobile" id="mbar">

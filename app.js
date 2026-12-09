@@ -409,7 +409,7 @@ const sw = $('.stagewrap');
 const setS = () => document.documentElement.style.setProperty('--sh', sw.offsetHeight + 'px');
 const hro = new ResizeObserver(() => { setH(); setS(); }); hro.observe(hdr); hro.observe(sw);
 
-$('#brand').textContent = S.brand; $('#foot-brand').textContent = S.brand;
+$('#yr').textContent = new Date().getFullYear();
 gallery(); contact(); render();
 load3D();
 }

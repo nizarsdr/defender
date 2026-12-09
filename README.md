@@ -59,7 +59,7 @@ Preview locally (the 3D model needs a web server, not a file opened from disk): 
 
 All in `data.js`:
 
-- **brand**: the business name. "Saif Overland" is a placeholder.
+- **brand**: the business name used in enquiry messages ("L’Atelier"). The logo itself is in `media/brand/`.
 - **contact**: WhatsApp number (digits only, with country code), email, phone, workshop
   location, Instagram. Leave a field empty to hide it. Once `whatsapp` is set, the summary step
   gets a "Send on WhatsApp" button that opens WhatsApp with the whole build written out.

@@ -5,7 +5,7 @@
   Keep the option ids (the short "id" values) stable: saved and shared builds refer to them.
 */
 window.SITE = {
-  brand: "Saif Overland",
+  brand: "L’Atelier",
   currency: "AED",
   contact: {
     whatsapp: "",      // international format, digits only, e.g. "9715XXXXXXXX"
