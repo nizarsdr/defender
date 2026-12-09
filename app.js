@@ -97,7 +97,7 @@ function car(c, scene){
   const fin = { gloss: .32, satin: .15, matte: 0 }[c.finish];
   const safari = c.roof === 'safari';
   const roofEnd = pick ? 608 : x1 - 4;
-  const roofTop = safari ? 100 : 112, rackY = roofTop - 14;
+  const roofTop = safari ? 100 : 112;
   const wf = c.wheelFinish === 'body' ? paint : O('wheelFinish', c.wheelFinish).hex;
   const tint = has('tint');
   const blk = '#1d1e20';
@@ -166,9 +166,7 @@ function car(c, scene){
   b += `<rect x="${x1-6}" y="264" width="6" height="30" fill="#b3262a"/>`;
   for (const cx of [FX, RX]) b += `<path d="M${cx-80} 338A80 80 0 0 1 ${cx+80} 338Z" fill="#232427"/><path d="M${cx-71} 338A71 71 0 0 1 ${cx+71} 338Z" fill="#0b0c0d"/>`;
   b += has('sliders') ? `<rect x="${FX+84}" y="333" width="${RX-FX-168}" height="14" rx="7" fill="#2a2b2e"/>` : `<rect x="${FX+82}" y="334" width="${RX-FX-164}" height="6" fill="${blk}"/>`;
-  b += has('winch')
-    ? `<path d="M100 300V266Q100 254 112 254H136" stroke="${blk}" stroke-width="7" fill="none"/><rect x="82" y="298" width="58" height="46" rx="5" fill="${blk}"/><rect x="90" y="306" width="30" height="16" rx="3" fill="#45474b"/><path d="M84 330H138" stroke="#3a3c40" stroke-width="2"/>`
-    : `<rect x="98" y="318" width="38" height="22" rx="3" fill="${blk}"/>`;
+  b += `<rect x="98" y="318" width="38" height="22" rx="3" fill="${blk}"/>`;
   b += `<rect x="${x1-10}" y="318" width="24" height="20" rx="3" fill="${blk}"/>`;
   if (!pick){
     const off = has('carrier') ? 12 : 0;
@@ -176,18 +174,6 @@ function car(c, scene){
     b += `<rect x="${x1+off}" y="196" width="28" height="124" rx="12" fill="#17181a"/><rect x="${x1+off+20}" y="226" width="5" height="64" rx="2" fill="${wf}" opacity=".8"/>`;
   }
   if (has('snorkel')) b += `<path d="M334 264L344 238L362 142" stroke="#1b1c1e" stroke-width="10" stroke-linecap="round" fill="none"/><rect x="350" y="122" width="34" height="20" rx="6" fill="#1b1c1e"/>`;
-  if (has('rack')){
-    b += `<rect x="370" y="${rackY}" width="${roofEnd-380}" height="6" rx="2" fill="${blk}"/><path d="M362 ${rackY+8}L372 ${rackY-2}H380" stroke="${blk}" stroke-width="4" fill="none"/>`;
-    for (let x = 384; x < roofEnd - 14; x += 56) b += `<rect x="${x}" y="${rackY+6}" width="4" height="${roofTop-rackY-6}" fill="${blk}"/>`;
-  }
-  if (has('tent')){
-    const tx2 = Math.min(roofEnd - 14, 660);
-    b += `<rect x="388" y="${rackY-34}" width="${tx2-388}" height="32" rx="9" fill="#2e3033"/><rect x="388" y="${rackY-16}" width="${tx2-388}" height="4" fill="#c9a24b"/>`;
-  }
-  if (has('lightbar')){
-    const ly = (has('rack') ? rackY : roofTop) - 11;
-    b += `<path d="M362 ${ly+4}L-260 ${ly-60}L-260 ${ly+110}Z" fill="url(#bm)"/><rect x="360" y="${ly}" width="34" height="10" rx="3" fill="${blk}"/><rect x="362" y="${ly+2}" width="6" height="6" rx="1" fill="#fff6c8"/>`;
-  }
   b += `</g>`;
   s += b;
   s += wheel(FX, wy, T, 'fivespoke', wf, c.tyres !== 'at32') + wheel(RX, wy, T, 'fivespoke', wf, c.tyres !== 'at32');

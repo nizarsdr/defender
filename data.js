@@ -19,7 +19,7 @@ window.SITE = {
     model: "90", engine: "300tdi", gearbox: "manual",
     paint: "sand", finish: "gloss", roof: "white",
     wheelFinish: "black", tyres: "at32",
-    equipment: ["winch", "rack"], seats: "blackcloth", extras: ["ac"]
+    equipment: [], seats: "blackcloth", extras: ["ac"]
   },
 
   groups: [
@@ -79,13 +79,8 @@ window.SITE = {
     ]},
 
     { id: "equipment", step: "equipment", title: "Exterior equipment", help: "Every truck comes with a raised air intake, sill protection, mud flaps and a rear step. Of these extras, only window tint is shown in 3D.", type: "many", options: [
-      { id: "winch", name: "Front bull bar", note: "Steel bar that guards the grille and lights.", price: 6500 },
-      { id: "rack", name: "Expedition roof cage", note: "Full-length cage with a roof platform.", price: 9800, weeks: 1 },
-      { id: "lightbar", name: "Roof spotlights", note: "Five spotlights on the cage, with a dash switch.", price: 3400, needs: "rack" },
-      { id: "cans", name: "Jerrycans and roof box", note: "Two jerrycans and a lockable box on the cage.", price: 2200, needs: "rack" },
       { id: "ladder", name: "Rear ladder", note: "Access to the roof. Station wagons only.", price: 1900, only: ["90", "110"] },
       { id: "tint", name: "Window tint", note: "Cooler cabin and more privacy.", price: 1200 },
-      { id: "tent", name: "Roof tent", note: "Hard-shell tent for two, on the cage.", price: 13500, needs: "rack" },
       { id: "lift", name: "2\" suspension lift", note: "Uprated springs and shocks.", price: 9500, weeks: 1 },
       { id: "carrier", name: "Swing-away tyre carrier", note: "Takes the spare off the door.", price: 4200, only: ["90", "110"] },
       { id: "chequer", name: "Wing chequer plates", note: "Protects the wings and bonnet edges.", price: 1400 }
@@ -122,15 +117,15 @@ window.SITE = {
      Optional "photo": a path such as "media/builds/liwa.jpg" shows the real photo instead of the drawing. */
   builds: [
     { name: "Liwa tourer", year: "Example build",
-      text: "Set up for two-day trips in the dunes: roof cage with tent, jerrycans, spotlights, a fridge and a safari roof against the heat.",
+      text: "Set up for two-day trips in the dunes: mud-terrain tyres, a rear ladder, a fridge and a safari roof against the heat.",
       config: { model: "90", engine: "td5", gearbox: "manual", paint: "sand", finish: "gloss", roof: "safari",
         wheelFinish: "white", tyres: "mt33",
-        equipment: ["winch", "rack", "cans", "tent", "ladder", "lightbar"], seats: "tanleather", extras: ["ac", "fridge", "carplay"] } },
+        equipment: ["ladder"], seats: "tanleather", extras: ["ac", "fridge", "carplay"] } },
     { name: "Night shift", year: "Example build",
       text: "Short wheelbase with a V8 and automatic, matte black on 35s with red wheels. Weekends in the desert, weekdays in the city.",
       config: { model: "90", engine: "ls3", gearbox: "auto", paint: "black", finish: "matte", roof: "black",
         wheelFinish: "red", tyres: "mt35",
-        equipment: ["winch", "lift", "rack", "lightbar", "tint"], seats: "blackleather", extras: ["ac", "sound", "carplay"] } },
+        equipment: ["lift", "tint"], seats: "blackleather", extras: ["ac", "sound", "carplay"] } },
     { name: "Coastal wagon", year: "Example build",
       text: "Clean and simple: Gulf Blue, white roof, silver wheels, tinted glass and tweed seats.",
       config: { model: "90", engine: "puma", gearbox: "manual", paint: "gulf", finish: "gloss", roof: "white",

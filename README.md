@@ -6,45 +6,46 @@ every choice and the price updates as they go. At the end they send the
 build as an enquiry (WhatsApp, email or a copied summary). Below the configurator is a gallery
 of finished builds that visitors can open in the configurator and change.
 
-The 3D truck is a purchased model of a classic Defender 110 (CGTrader, "Land Rover Defender
-Classic 110 With Interior", royalty-free licence, bought by the site owner). Visitors drag to turn it,
-pinch or ctrl+scroll to zoom, and the camera moves to the part each step is about. Paint, roof
-colour, finish, wheel colour, seat colour and window tint change on the model, and the bull bar,
-roof cage, spotlights, jerrycans and roof box, and ladder switch on and off. Options the model
-doesn't have (roof tent, lift, swing-away carrier, chequer plates, tyre sizes, the 90 and 130 bodies)
-can still be ordered and are marked "not shown in 3D". Browsers without WebGL, or if the model
-fails to load, get a flat side-view drawing instead. The gallery pictures are rendered from the
-same model.
+The 3D truck is a purchased model of a classic Defender 90 (bought by the site owner; the original
+files are in the repository's `model` release, not on the site). Visitors drag to turn it, pinch or
+ctrl+scroll to zoom, and the camera moves to the part each step is about. Paint, finish, roof
+colour, wheel colour and window tint change on the model. Everything else (the 110 and 130
+bodies, tyre sizes, ladder, lift, carrier, chequer plates, seats and interior) can still be
+ordered and is noted as not shown in 3D. Browsers without WebGL, or if the model fails to load,
+get a flat side-view drawing instead. The gallery pictures are rendered from the same model.
 
 Plain static site: no build step, no cookies, no tracking, nothing loaded from other servers
 except the Google font.
 
 ### The 3D model
 
-`media/defender.glb` (4 MB) was made from the purchased 34 MB file with `tools/prepare-model.mjs`,
-which removes the stickers, the manufacturer logo on the wheel centres and the tyre lettering,
-thins out the roof cage, converts textures to WebP and compresses the geometry:
+`media/defender.glb` (4.4 MB) was made from the purchased FBX file in two steps:
+
+1. In a browser page with three.js 0.147 (`three.min.js`, `fflate`, `FBXLoader`, `GLTFExporter`
+   from `three@0.147.0/examples/js`), the FBX is loaded and `tools/fbx-materials.js` runs on it.
+   The file has no usable colours, so the script gives every part a clean material (the ones the
+   site changes are named `paint`, `roof`, `wheel` and `glass`). It also removes the badges and
+   lettering, swaps the mud flaps (logo moulded in) for plain ones, splits the roof from the black
+   trim, scales the truck to real size and turns it so the front faces +x. `tools/export-glb.js`
+   (Playwright) drives that page and saves the GLB.
+2. `tools/prepare-model.mjs` thins out the densest meshes and compresses the geometry:
 
 ```
-npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-transform/functions@3.10.1 meshoptimizer@0.20.0 sharp@0.33.5
-node tools/prepare-model.mjs original.glb media/defender.glb
+npm install @gltf-transform/core@3.10.1 @gltf-transform/extensions@3.10.1 @gltf-transform/functions@3.10.1 meshoptimizer@0.20.0
+node tools/prepare-model.mjs raw.glb media/defender.glb 0.5
 ```
 
-The original files are attached to the repository's `model` release, not to the site.
-The paint colour is part of the model's photo textures, so `car3d.js` recolours it in a shader:
-pale, unsaturated pixels (the paint) take the chosen colour and keep their shading; the roof shell
-is its own material and takes the roof colour. Part names used for each option are listed at the
-top of `car3d.js`. Check the model's licence terms before using it anywhere other than this site.
+Check the model's licence terms before using it anywhere other than this site.
 
 ```
 index.html   page layout and texts
 styles.css   look (colours, fonts, layout)
 data.js      business name, contact details, options, prices, showcase builds  <- edit this
 app.js       configurator logic and the flat truck drawing (fallback)
-car3d.js     the 3D viewer: loads the model, recolours it, camera and controls
+car3d.js     the 3D viewer: loads the model, sets its colours, camera and controls
 media/       defender.glb, the prepared 3D model
 vendor/      three.js 0.147, its GLTF loader and the meshopt decoder (MIT licences)
-tools/       prepare-model.mjs, the script that prepared the model
+tools/       the scripts that prepared the model
 favicon.svg
 ```
 
@@ -67,7 +68,7 @@ shared links refer to them. You can rename options, change prices and add new op
 
 ## How it behaves
 
-- Rules: the V8 forces the automatic gearbox; a roof tent adds the roof rack; 35" tyres add the
+- Rules: the V8 forces the automatic gearbox; 35" tyres add the
   2" lift; the ladder and swing-away carrier are station-wagon only.
 - The visitor's build is remembered in their browser, and "Copy share link" gives a link that
   opens exactly that build (`#build=...`).
